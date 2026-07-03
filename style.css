@@ -1,0 +1,513 @@
+/* ===================================
+   RESET
+=================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0d1117;
+    color:#fff;
+    overflow-x:hidden;
+    line-height:1.7;
+}
+
+/* ===================================
+   FUNDO ANIMADO
+=================================== */
+
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+
+    background:
+    radial-gradient(circle at 20% 20%,rgba(0,255,150,.15),transparent 30%),
+    radial-gradient(circle at 80% 40%,rgba(0,120,255,.12),transparent 35%),
+    radial-gradient(circle at 50% 80%,rgba(255,255,255,.05),transparent 40%),
+    #0d1117;
+
+    z-index:-2;
+}
+
+.background::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background-image:
+
+    radial-gradient(#00ff88 1px, transparent 1px),
+    radial-gradient(#66d9ff 1px, transparent 1px);
+
+    background-size:80px 80px;
+    background-position:0 0,40px 40px;
+
+    opacity:.08;
+
+    animation:moveBackground 25s linear infinite;
+}
+
+@keyframes moveBackground{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-120px);
+    }
+
+}
+
+/* ===================================
+   HEADER
+=================================== */
+
+header{
+
+    position:fixed;
+
+    width:100%;
+
+    top:0;
+
+    left:0;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 8%;
+
+    backdrop-filter:blur(12px);
+
+    background:rgba(255,255,255,.05);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    z-index:999;
+
+}
+
+.logo{
+
+    font-size:1.5rem;
+
+    font-weight:700;
+
+    color:#00ff88;
+
+}
+
+nav{
+
+    display:flex;
+
+    gap:25px;
+
+}
+
+nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+    font-weight:500;
+
+}
+
+nav a:hover{
+
+    color:#00ff88;
+
+}
+
+/* ===================================
+   HERO
+=================================== */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:120px 10%;
+
+}
+
+.hero-text{
+
+    max-width:900px;
+
+}
+
+.hero h1{
+
+    font-size:5rem;
+
+    color:#00ff88;
+
+    margin-bottom:15px;
+
+    text-shadow:0 0 30px rgba(0,255,150,.4);
+
+}
+
+.hero h2{
+
+    font-size:2rem;
+
+    margin-bottom:20px;
+
+}
+
+.hero p{
+
+    font-size:1.1rem;
+
+    color:#d7d7d7;
+
+    margin-bottom:40px;
+
+}
+
+/* ===================================
+   BOTÃO
+=================================== */
+
+.btn{
+
+    display:inline-block;
+
+    padding:16px 40px;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    color:white;
+
+    background:linear-gradient(135deg,#00d084,#00a2ff);
+
+    transition:.35s;
+
+    font-weight:600;
+
+    box-shadow:0 15px 35px rgba(0,255,150,.25);
+
+}
+
+.btn:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 20px 45px rgba(0,255,150,.45);
+
+}
+
+/* ===================================
+   SEÇÕES
+=================================== */
+
+.section{
+
+    padding:100px 10%;
+
+}
+
+.section h2{
+
+    text-align:center;
+
+    font-size:2.5rem;
+
+    margin-bottom:60px;
+
+    color:#00ff88;
+
+}
+/* ===================================
+   CARDS
+=================================== */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+    margin-top:40px;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+    transition:.4s;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+    border-color:#00ff88;
+    box-shadow:0 20px 45px rgba(0,255,136,.25);
+}
+
+.card i{
+    font-size:3rem;
+    color:#00ff88;
+    margin-bottom:20px;
+}
+
+.card h3{
+    margin-bottom:15px;
+    font-size:1.4rem;
+}
+
+.card p{
+    color:#ddd;
+}
+
+/* ===================================
+   GLASSMORPHISM
+=================================== */
+
+.glass{
+    max-width:900px;
+    margin:auto;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.12);
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.glass p{
+    margin:20px 0;
+    color:#e2e2e2;
+}
+
+.icon-big{
+    font-size:4rem;
+    color:#00ff88;
+    margin-bottom:20px;
+}
+
+/* ===================================
+   DIAGRAMA
+=================================== */
+
+.diagram{
+    margin-top:60px;
+    text-align:center;
+}
+
+.formula-box{
+    margin:30px auto;
+    width:320px;
+    max-width:100%;
+    padding:25px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#00d084,#00a2ff);
+    color:#fff;
+    font-size:2rem;
+    font-weight:bold;
+    box-shadow:0 15px 35px rgba(0,255,136,.3);
+}
+
+/* ===================================
+   CALCULADORA
+=================================== */
+
+.calc{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    align-items:center;
+}
+
+.calc label{
+    font-size:1.2rem;
+}
+
+.calc input{
+    width:320px;
+    max-width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    font-size:1rem;
+    background:#fff;
+    color:#111;
+}
+
+.calc button{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:1rem;
+    font-weight:600;
+    color:white;
+    background:linear-gradient(135deg,#00d084,#00a2ff);
+    transition:.3s;
+}
+
+.calc button:hover{
+    transform:scale(1.05);
+}
+
+#resultado{
+    margin-top:20px;
+    color:#00ff88;
+    word-break:break-word;
+}
+
+/* ===================================
+   RODAPÉ
+=================================== */
+
+footer{
+    margin-top:100px;
+    padding:60px 20px;
+    text-align:center;
+    background:rgba(255,255,255,.05);
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+footer h2{
+    color:#00ff88;
+    margin-bottom:20px;
+}
+
+footer p{
+    color:#ccc;
+}
+
+/* ===================================
+   SCROLLBAR
+=================================== */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#00ff88;
+    border-radius:20px;
+}
+
+/* ===================================
+   ANIMAÇÃO
+=================================== */
+
+.section,
+.hero,
+.card,
+.glass{
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ===================================
+   RESPONSIVO
+=================================== */
+
+@media(max-width:900px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+        padding:15px;
+    }
+
+    nav{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:3.2rem;
+    }
+
+    .hero h2{
+        font-size:1.6rem;
+    }
+
+    .section{
+        padding:80px 7%;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .hero h1{
+        font-size:2.5rem;
+    }
+
+    .hero h2{
+        font-size:1.2rem;
+    }
+
+    .hero p{
+        font-size:1rem;
+    }
+
+    .section h2{
+        font-size:2rem;
+    }
+
+    .formula-box{
+        font-size:1.5rem;
+    }
+
+    .card{
+        padding:25px;
+    }
+
+}
